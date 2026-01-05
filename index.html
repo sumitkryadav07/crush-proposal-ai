@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 CRUSH PROPOSAL 💖</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-pink-400 via-rose-400 to-orange-500 min-h-screen flex flex-col items-center justify-center p-8 text-white overflow-hidden">
+
+    <!-- Floating Hearts BG -->
+    <div class="fixed inset-0 pointer-events-none">
+        <div id="hearts"></div>
+    </div>
+
+    <div class="relative z-10 text-center max-w-2xl mx-auto bg-white/20 backdrop-blur-xl rounded-3xl p-12 shadow-2xl border-4 border-white/50 animate-pulse">
+        
+        <!-- Main Heart -->
+        <div class="text-8xl mb-8 animate-bounce">💖</div>
+        
+        <!-- Proposal Title -->
+        <h1 class="text-5xl md:text-7xl font-black mb-8 bg-gradient-to-r from-white via-pink-200 to-yellow-200 bg-clip-text text-transparent drop-shadow-2xl">
+            Hey Beautiful! ✨
+        </h1>
+        
+        <!-- Love Message -->
+        <div class="text-xl md:text-2xl mb-12 font-light leading-relaxed text-shadow-lg">
+            <p>🌹 तुम्हारी smile ने मेरा दिल चुरा लिया</p>
+            <p class="mt-6 text-3xl font-semibold text-yellow-200">मेरी girlfriend बनोगी? 💍</p>
+        </div>
+        
+        <!-- Magic Buttons -->
+        <div class="grid md:grid-cols-2 gap-8 mb-12">
+            <button onclick="loveYes()" class="bg-gradient-to-r from-emerald-400 via-green-400 to-emerald-500 text-white font-black py-12 px-16 rounded-3xl text-2xl shadow-2xl hover:scale-110 hover:shadow-3xl transition-all duration-500 transform-gpu">
+                <span class="block text-3xl mb-2">😍 YES!</span>
+                💕 Love You Forever
+            </button>
+            
+            <button onclick="loveNo()" class="bg-gradient-to-r from-gray-400 to-gray-600 text-white font-black py-12 px-16 rounded-3xl text-2xl shadow-xl hover:scale-105 transition-all duration-300">
+                <span class="block text-3xl mb-2">😢 No</span>
+                Take Care ❤️
+            </button>
+        </div>
+        
+        <!-- Response Area -->
+        <div id="response" class="text-4xl font-black opacity-0 transition-all duration-1000 min-h-[100px]"></div>
+    </div>
+
+    <script>
+        // Floating Hearts Animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = ['💖','💕','💗','💝','🌹'][Math.floor(Math.random()*5)];
+            heart.style.cssText = `
+                position:fixed;top:${Math.random()*100}vh;left:${Math.random()*100}vw;
+                font-size:${Math.random()*1.5+1}rem;pointer-events:none;
+                animation:float 8s linear infinite; z-index:1;
+            `;
+            document.getElementById('hearts').appendChild(heart);
+            setTimeout(()=>heart.remove(),8000);
+        }
+        setInterval(createHeart,300);
+
+        // YES Magic ✨
+        function loveYes() {
+            const res = document.getElementById('response');
+            res.innerHTML = `
+                🎉 YEEESSS! 😍<br>
+                Calling You Now... 💕<br>
+                <span class="text-2xl text-emerald-300">I Love You Forever! ❤️</span>
+            `;
+            res.classList.add('text-emerald-400','opacity-100','animate-bounce');
+            
+            // Call Function (PUT CRUSH NUMBER)
+            setTimeout(()=> window.open('tel:+91XXXXXXXXXX','_self'),2500);
+            
+            // Victory Confetti
+            for(let i=0;i<150;i++) createHeart();
+        }
+        
+        // NO Response
+        function loveNo() {
+            document.getElementById('response').innerHTML = '😢 ठीक है... Take Care 💔';
+            document.getElementById('response').classList.add('text-gray-300','opacity-100');
+        }
+    </script>
+
+    <style>
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</body>
+</html>
